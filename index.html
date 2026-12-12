@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Color Studio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f4f1eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.5s;
+        }
+
+        .studio {
+            width: 100%;
+            max-width: 550px;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .tag {
+            color: #888;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #24243a;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #777;
+            line-height: 1.5;
+        }
+
+        .preview {
+            margin: 25px 0;
+            padding: 30px 15px;
+            background: #f4f1eb;
+            border: 1px solid #e5e1d9;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .preview p {
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        #colorName {
+            font-size: 23px;
+            font-weight: bold;
+            color: #24243a;
+        }
+
+        #colorCode {
+            font-size: 13px;
+            color: #777;
+            margin-top: 8px;
+        }
+
+        h3 {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .color-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .color-btn {
+            border: 2px solid transparent;
+            border-radius: 10px;
+            padding: 13px 5px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            transition: 0.2s;
+        }
+
+        .color-btn:hover {
+            transform: translateY(-3px);
+            opacity: 0.85;
+        }
+
+        .red {
+            background: #e74c3c;
+        }
+
+        .green {
+            background: #27ae60;
+        }
+
+        .blue {
+            background: #3478db;
+        }
+
+        .yellow {
+            background: #e5b82e;
+            color: #24243a;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .random {
+            background: #292943;
+            color: white;
+        }
+
+        .reset {
+            background: #e9e9ee;
+            color: #292943;
+        }
+
+        .action-btn:hover {
+            opacity: 0.8;
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 450px) {
+            .studio {
+                padding: 20px;
+            }
+
+            .color-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="studio">
+
+        <p class="tag">CREATIVE COLOR LAB</p>
+
+        <h1>Color Studio</h1>
+
+        <p class="description">
+            Give your screen a new look. Select a color
+            and watch the background change!
+        </p>
+
+        <div class="preview">
+            <p>YOUR SELECTED COLOR</p>
+            <div id="colorName">Original</div>
+            <div id="colorCode">#F4F1EB</div>
+        </div>
+
+        <h3>Choose a background color</h3>
+
+        <div class="color-list">
+
+            <button class="color-btn red" data-color="#E74C3C">
+                Red
+            </button>
+
+            <button class="color-btn green" data-color="#27AE60">
+                Green
+            </button>
+
+            <button class="color-btn blue" data-color="#3478DB">
+                Blue
+            </button>
+
+            <button class="color-btn yellow" data-color="#E5B82E">
+                Yellow
+            </button>
+
+        </div>
+
+        <div class="actions">
+
+            <button class="action-btn random" id="randomBtn">
+                Random Color
+            </button>
+
+            <button class="action-btn reset" id="resetBtn">
+                Reset
+            </button>
+
+        </div>
+
+        <p class="footer">
+            Designed and created using HTML, CSS & JavaScript
+        </p>
+
+    </div>
+
+    <script>
+
+        // Get the HTML elements
+
+        const colorButtons = document.querySelectorAll(".color-btn");
+        const colorName = document.getElementById("colorName");
+        const colorCode = document.getElementById("colorCode");
+        const randomBtn = document.getElementById("randomBtn");
+        const resetBtn = document.getElementById("resetBtn");
+
+        const originalColor = "#F4F1EB";
+
+        // Change the background color
+
+        function changeColor(name, code) {
+
+            document.body.style.backgroundColor = code;
+
+            colorName.innerText = name;
+            colorCode.innerText = code;
+        }
+
+        // Handle the color buttons
+
+        colorButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                let selectedColor = button.innerText;
+                let colorValue = button.getAttribute("data-color");
+
+                changeColor(selectedColor, colorValue);
+
+            });
+
+        });
+
+        // Generate a random color
+
+        randomBtn.addEventListener("click", function() {
+
+            let randomNumber = Math.floor(Math.random() * 16777215);
+
+            let randomColor = "#" + randomNumber.toString(16).padStart(6, "0");
+
+            changeColor("Random Color", randomColor);
+
+        });
+
+        // Restore the original background
+
+        resetBtn.addEventListener("click", function() {
+
+            changeColor("Original", originalColor);
+
+        });
+
+    </script>
+
+</body>
+</html>
